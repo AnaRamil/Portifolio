@@ -1,0 +1,21 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_73_38" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<path d="M500 1000C776.142 1000 1000 776.142 1000 500C1000 223.858 776.142 0 500 0C223.858 0 0 223.858 0 500C0 776.142 223.858 1000 500 1000Z" fill="black"/>
+</mask>
+<g mask="url(#mask0_73_38)">
+<path d="M500 983.35C766.947 983.35 983.35 766.947 983.35 500C983.35 233.053 766.947 16.6499 500 16.6499C233.054 16.6499 16.6504 233.053 16.6504 500C16.6504 766.947 233.054 983.35 500 983.35Z" fill="black" stroke="black" stroke-width="3.33"/>
+<path d="M830.6 875.1L384.1 300H300V699.8H367.3V385.5L777.8 915.8C796.286 903.423 813.925 889.826 830.6 875.1Z" fill="url(#paint0_linear_73_38)"/>
+<path d="M705.56 300H638.89V700H705.56V300Z" fill="url(#paint1_linear_73_38)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_73_38" x1="605.56" y1="647.22" x2="802.78" y2="891.67" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.604" stop-opacity="0"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_73_38" x1="672.22" y1="300" x2="671.11" y2="593.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
