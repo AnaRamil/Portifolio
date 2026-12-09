@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b123dd">
+    <link rel="icon" type="image/png" href="assets/icon/favicon.png">
+    <title>Ana Paula Fernandes Ramil | Pesquisa e estudo</title>
+    <meta name="description" content="Pesquisa e estudo sobre a usabilidade de aplicativos móveis.">
+    <meta name="keywords"
+        content="Estudo focado na experiência do usuário (UX) e na acessibilidade em aplicativos móveis, propondo melhorias na interface.">
+
+    <!-- Importando ícones -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IM+Fell+Great+Primer:ital@0;1&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    :root {
+        /* Cores Principais */
+        --primary-color: #b123dd;
+        --primary-hover: #00ffff;
+        --primary-text: #000000;
+
+
+        /* Tons de Cinza/Texto */
+        --background-dark: #000000;
+        --background-light: #f3f4f6;
+        --border-color: rgba(0, 255, 255, 0.374);
+        --border-primary: rgba(178, 35, 221, 0.383);
+
+        --font-primary: "Inter", sans-serif;
+        --font-secondary: "IM Fell Great Primer", serif;
+        --font-mono: "Roboto Mono", monospace;
+        --font-extra: "Aref+Ruqaa", sans-serif;
+
+        /* Sombras e Efeitos */
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --radius-pp: 8px;
+        --radius-lg: 12px;
+        --radius-xl: 16px;
+        --transition: 0.25s ease;
+        --transition-two: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+
+        --gradient-light: linear-gradient(0deg, #6f76d2 0%, #b123dd 100%);
+        --gradient-black: linear-gradient(90deg, #1e1e1e 0%, #12120f 100%);
+        --transition-speed: 0.3s;
+        --gradient-bg: linear-gradient(135deg, #e1e1e1 0%, #f9f9f9 100%), radial-gradient(circle at 80% 20%, rgba(175, 255, 255, 0.73), transparent 40%);
+        
+        --container:    1150px;   /* Desktop  */
+        --container-lp: 1024px;   /* Laptop   ← era 575px */
+        --container-mb:  320px;   /* Mobile   */
+
+        /* Superfícies dinâmicas (variam com o tema claro/escuro) */
+        --surface-color: rgba(241, 240, 240, 0.776);
+        --page-bg-gradient:
+            linear-gradient(135deg, rgb(213, 238, 254) 0%, rgba(173, 176, 176, 0.625) 100%),
+            radial-gradient(circle at 80% 20%, rgb(0, 255, 255), transparent 45%);
+        --animation-move-left: move-left 30s linear infinite;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* ==========================================
+        TEMA ESCURO (toggle via JS -> html[data-theme="dark"])
+    ========================================== */
+    html[data-theme="dark"] {
+        --primary-color: #d86bff;
+        --primary-hover: #00ffff;
+        --primary-text: #f1f1f1;
+
+        /*--background-dark: #f3f4f6;*/
+        --background-dark: transparent;
+        --background-light: #0b0b0f;
+        --border-color: rgba(0, 255, 255, 0.35);
+        --border-primary: rgba(216, 107, 255, 0.4);
+
+        --surface-color: rgba(20, 18, 26, 0.78);
+        --page-bg-gradient:
+            linear-gradient(135deg, rgba(15, 12, 25, 0.95) 0%, rgba(10, 10, 14, 0.95) 100%),
+            radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.25), transparent 45%);
+    }
+
+    /* Transição suave de todas as cores/fundos ao alternar tema ou idioma */
+    html,
+    body,
+    .services,
+    .contact,
+    .footer,
+    #navbar,
+    .footer-container,
+    .service-card-3d,
+    .services-carousel-3d {
+        transition: background-color var(--transition-speed) ease,
+            background-image var(--transition-speed) ease,
+            color var(--transition-speed) ease,
+            border-color var(--transition-speed) ease,
+            box-shadow var(--transition-speed) ease;
+    }
+
+    /* ==========================================
+            TRANSIÇÃO ENTRE PÁGINAS / SEÇÕES
+        ========================================== */
+    .page-transition-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 50%, var(--primary-hover) 0%, var(--primary-color) 60%, transparent 100%);
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+
+    .page-transition-overlay.active {
+        opacity: 0.35;
+        transform: scale(1);
+    }
+
+    section {
+        transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease;
+    }
+
+    body.is-transitioning section {
+        opacity: 0.55;
+        filter: blur(2px);
+        transform: translateY(6px);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-primary);
+        font-size: 1.2rem;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    a,
+    a:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    ul {
+        list-style: none;
+        text-decoration: none;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .section-title h1 {
+        font-size: 2rem;
+        color: var(--primary-text);
+        font-weight: 600;
+        font-family: var(--font-extra);
+    }
+
+    .section-title h2 {
+        color: var(--primary-text);
+        font-size: 1rem;
+        font-weight: 400;
+        font-family: var(--font-extra);
+    }
+
+    .section-title h3 {
+        font-size: 0.8rem;
+        color: var(--primary-text);
+        font-family: var(--font-mono);
+    }
+
+    .section-subtitle {
+        color: var(--primary-text);
+        font-size: 1.5rem;
+        font-weight: 400;
+        font-family: var(--font-extra);
+    }
+
+    .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .container-lp {
+        max-width: var(--container-lp);
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    .container-mb {
+        max-width: var(--container-mb);
+        margin: 0 auto;
+        padding: 0 8px;
+    }
+
+    /* ==========================================
+             2. COMPONENTES BASE (Botões e Títulos)
+        ========================================== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 28px;
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+    }
+
+    .btn-primary {
+        background-color: var(--background-dark);
+        color: var(--primary-hover);
+        border: 1px solid transparent;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+        border-color: var(--primary-color);
+        background-color: var(--background-dark);
+        color: var(--primary-color);
+    }
+
+    .btn-outline {
+        background-color: var(--background-dark);
+        color: var(--primary-color);
+        border: 1px solid transparent;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-outline:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        background-color: var(--background-dark);
+    }
+
+    .btn .section-title {
+        font-size: 2.2rem;
+        color: var(--primary-text);
+        font-weight: 600;
+        font-family: "IM Fell Great Primer", serif;
+    }
+
+    .btn .section-subtitle {
+        color: var(--primary-text);
+        font-family: 'Inter', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        line-height: 2rem;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    /* ==========================================
+           3. CABEcALHO (Navbar)
+        ========================================== */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--surface-color);
+        backdrop-filter: blur(20px) saturate(1.3);
+        border-radius: 2rem;
+        box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-primary);
+        z-index: 1000;
+        transition: all var(--transition);
+    }
+
+    .navbar.scrolled {
+        border-bottom-color: var(--border-primary);
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition);
+    }
+
+    .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 30px;
+    }
+
+    .logo {
+        width: 70px;
+        height: 48px;
+        left: 60px;
+        top: 0px;
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-weight: 800;
+        font-size: 28px;
+        line-height: 48px;
+        display: flex;
+        align-items: center;
+        text-align: justify;
+        color: var(--primary-color);
+        text-shadow: 2px 1px 2px var(--primary-hover);
+    }
+
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        height: 20px;
+    }
+
+    /*.menu-toggle {
+        position: relative;
+        display: flex;
+        background: transparent;
+        border: 1px solid var(--border-primary);
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: var(--primary-text);
+    }*/
+
+    /* Toggles: tema e idioma */
+    .nav-toggles {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: 12px;
+    }
+
+    .toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border-primary);
+        background-color: transparent;
+        color: var(--primary-color);
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .toggle-btn:hover {
+        transform: rotate(15deg) scale(1.08);
+        border-color: var(--primary-hover);
+        color: var(--primary-hover);
+    }
+
+    .toggle-btn-lang {
+        border-radius: var(--radius-pp);
+        width: auto;
+        padding: 0 10px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    /* Ícone lua/sol conforme tema */
+    #theme-toggle .fa-moon,
+    #theme-toggle .fa-sun {
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    html[data-theme="dark"] #theme-toggle i::before {
+        content: "\f185";
+        /* fa-sun */
+    }
+
+    /* ==========================================
+        5. SERVIcOS
+    ========================================== */
+    .services {
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-font-smoothing: antialiased;
+        background-image: var(--gradient-bg);
+        background: var(--page-bg-gradient);
+        backdrop-filter: blur(20px) saturate(1.3);
+        background-color: var(--primary-color);
+        color: var(--primary-text);
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-primary);
+    }
+
+    /* ------- Container global alinhado ------- */
+    .services > .container { 
+     /* escopo correto (antes vazava p/ navbar) */
+        padding: 30px 0;
+    }
+
+    .header-container {
+        /*text-align: center;*/
+        margin-top: 3rem;
+        transition: var(--transition);
+    }
+
+    /* =====================================================
+        CARROSSEL 3D DE SERVIÇOS (#services-grid)
+        Renderizado via React/TSX em js/services-carousel.tsx
+        cards: 1 central em destaque + rotação lateral + scrollbar no rodapé
+        CARROSSEL 3D — BREAKPOINTS ALINHADOS AO CONTAINER
+        Desktop  > 1440px  → container 1150px
+        Laptop   1025–1440 → container 1024px
+        Tablet    769–1024 → container fluido
+        Mobile    321–768  → container fluido
+        Small     ≤ 320    → container 320px
+   ========================================================== */
+    
+    .services-carousel-mount {
+        width: 100%;
+    }
+
+    /* ------- Restrição das imagens (corrige altura infinita) ------- */
+    .service-card-3d {
+        overflow: hidden;
+    }
+
+    .service-card-3d .icon-title {
+        flex: 1;
+        min-height: 0;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .service-card-3d .service-icon {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 100%;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .service-card-3d .service-icon img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        border-radius: 6px;
+    }
+
+    .services-carousel-3d {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem 1rem 0.5rem;
+        perspective: 1400px;
+    }
+
+    .icon-title {
+        display: flex;
+        gap: 16px;
+    }
+
+    /* ==========================================================
+        BASE (Desktop > 1440px)
+   ========================================================== */
+    .services-carousel-3d-stage {
+        max-width: 1100px;
+        /* era 1000px → não cabia os offsets */
+        height: 840px;
+        /* era 1360px → desnecessário */
+        padding: 1rem;
+        overflow: visible;
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .service-card-3d {
+        position: absolute;
+        width: 800px;
+        min-height: 320px;
+        height: 100%;
+        padding: 24px;
+        background-color: var(--surface-color);
+        backdrop-filter: blur(20px) saturate(1.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.2rem;
+        box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        cursor: pointer;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+            opacity 0.6s ease,
+            filter 0.6s ease,
+            box-shadow 0.4s ease;
+        transform-style: preserve-3d;
+    }
+
+
+    .service-card-3d .service-title {
+        font-size: 0.5rem;
+        white-space: nowrap;
+    }
+
+    /*.service-card-3d .p-light {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }*/
+
+    /* Posição central em destaque */
+    .service-card-3d.is-active {
+        transform: translateX(0) translateZ(60px) scale(1.08) rotateY(0deg);
+        z-index: 50;
+        opacity: 1;
+        filter: none;
+        box-shadow: 0 30px 60px rgba(0, 255, 255, 0.25);
+    }
+
+    /* Posições laterais em rotação 3D */
+    .service-card-3d.is-offset-1 {
+        transform: translateX(220px) translateZ(-40px) scale(0.85) rotateY(-28deg);
+        z-index: 40;
+        opacity: 0.85;
+        filter: blur(0.3px);
+    }
+
+    .service-card-3d.is-offset--1 {
+        transform: translateX(-220px) translateZ(-40px) scale(0.85) rotateY(28deg);
+        z-index: 40;
+        opacity: 0.85;
+        filter: blur(0.3px);
+    }
+
+    .service-card-3d.is-offset-2 {
+        transform: translateX(400px) translateZ(-120px) scale(0.65) rotateY(-40deg);
+        z-index: 30;
+        opacity: 0.5;
+        filter: blur(1px);
+    }
+
+    .service-card-3d.is-offset--2 {
+        transform: translateX(-400px) translateZ(-120px) scale(0.65) rotateY(40deg);
+        z-index: 30;
+        opacity: 0.5;
+        filter: blur(1px);
+    }
+
+    .service-card-3d.is-hidden {
+        opacity: 0;
+        transform: translateX(0) translateZ(-200px) scale(0.4);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .service-card-3d:hover {
+        box-shadow: 0 30px 60px rgba(0, 255, 255, 0.3);
+    }
+
+    /* Barra de rolagem/indicadores no rodapé do carrossel */
+    .services-carousel-3d-scrollbar {
+        position: relative;
+        width: min(500px, 90%);
+        height: 6px;
+        margin-top: 2rem;
+        background: rgba(0, 255, 255, 0.15);
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .services-carousel-3d-scrollbar-thumb {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 20%;
+        background: var(--gradient-light);
+        border-radius: 6px;
+        transition: left 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .services-carousel-3d-dots {
+        display: flex;
+        gap: 10px;
+        margin-top: 1rem;
+    }
+
+    .services-carousel-3d-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--border-color);
+        border: none;
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .services-carousel-3d-dot.is-active {
+        background: var(--primary-color);
+        transform: scale(1.3);
+    }
+
+    .services-carousel-3d-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--border-primary);
+        background-color: var(--surface-color);
+        backdrop-filter: blur(10px);
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        cursor: pointer;
+        z-index: 60;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .services-carousel-3d-arrow:hover {
+        transform: translateY(-50%) scale(1.1);
+        color: var(--primary-hover);
+    }
+
+    .services-carousel-3d-arrow.prev {
+        left: 0;
+    }
+
+    .services-carousel-3d-arrow.next {
+        right: 0;
+    }
+
+    /* ==========================================================
+        SMALL MOBILE  (≤ 320px)  →  container 320px
+   ========================================================== */
+    @media (max-width: 320px) {
+        .container {
+            max-width: var(--container-mb);
+            padding: 0 8px;
+        }
+
+        .services-carousel-3d-stage {
+            max-width: 100%;
+            height: 260px;
+            padding: 0.5rem;
+        }
+
+        .service-card-3d {
+            width: min(180px, 90%);
+            /* 160 + 70*2 = 300px < 304px úteis */
+            min-height: 200px;
+            padding: 8px;
+            gap: 4px;
+            border-radius: 0.8rem;
+        }
+
+        .service-card-3d .icon-title {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .service-card-3d .service-title {
+            font-size: 0.5rem;
+        }
+
+        .service-card-3d.is-active {
+            transform: translateX(0) translateZ(40px) scale(1.05) rotateY(0);
+        }
+
+        .service-card-3d.is-offset-1 {
+            transform: translateX(70px) translateZ(-40px) scale(0.7) rotateY(-30deg);
+        }
+
+        .service-card-3d.is-offset--1 {
+            transform: translateX(-70px) translateZ(-40px) scale(0.7) rotateY(30deg);
+        }
+
+        .service-card-3d.is-offset-2,
+        .service-card-3d.is-offset--2 {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .services-carousel-3d-arrow {
+            width: 24px;
+            height: 24px;
+            font-size: 0.7rem;
+        }
+
+        .services-carousel-3d-arrow.prev {
+            left: 0;
+        }
+
+        .services-carousel-3d-arrow.next {
+            right: 0;
+        }
+
+        .services-carousel-3d-scrollbar {
+            width: min(150px, 90%);
+            height: 4px;
+            margin-top: 1rem;
+        }
+
+        .services-carousel-3d-dots {
+            width: 90%;
+            gap: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .services-carousel-3d-dot {
+            width: 5px;
+            height: 5px;
+        }
+    }
+
+    /* ==========================================================
+         MOBILE / TABLET-SMALL  (321–768px)  →  container fluido
+    ========================================================== */
+    @media (min-width: 321px) and (max-width: 767px) {
+        .container {
+            max-width: 100%;
+            padding: 0 16px;
+        }
+
+        .services-carousel-3d-stage {
+            max-width: 100%;
+            height: 360px;
+            padding: 0.75rem;
+        }
+
+        .service-card-3d {
+            width: min(200px, 90%);
+            min-height: 220px;
+            padding: 12px;
+            gap: 8px;
+            border-radius: 1rem;
+        }
+
+        .service-card-3d .icon-title {
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .service-card-3d .service-title {
+            font-size: 0.65rem;
+        }
+
+        .service-card-3d.is-active {
+            transform: translateX(0) translateZ(50px) scale(1.06) rotateY(0);
+        }
+
+        .service-card-3d.is-offset-1 {
+            transform: translateX(110px) translateZ(-40px) scale(0.75) rotateY(-28deg);
+        }
+
+        .service-card-3d.is-offset--1 {
+            transform: translateX(-110px) translateZ(-40px) scale(0.75) rotateY(28deg);
+        }
+
+        .service-card-3d.is-offset-2,
+        .service-card-3d.is-offset--2 {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .services-carousel-3d-arrow {
+            width: 32px;
+            height: 32px;
+            font-size: 0.9rem;
+        }
+
+        .services-carousel-3d-scrollbar {
+            width: min(200px, 85%);
+            height: 6px;
+            margin-top: 1.25rem;
+        }
+
+        .services-carousel-3d-dots {
+            width: 90%;
+            gap: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .services-carousel-3d-dot {
+            width: 8px;
+            height: 8px;
+        }
+    }
+
+    /* ==========================================================
+        TABLET  (769–1024px)
+   ========================================================== */
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .container {
+            max-width: 100%;
+            padding: 0 24px;
+        }
+
+        .services-carousel-3d-stage {
+            max-width: 90%;
+            height: 560px;
+            padding: 1rem;
+        }
+
+        .service-card-3d {
+            width: min(460px, 90%);
+            min-height: 540px;
+            padding: 16px;
+            gap: 10px;
+            border-radius: 1.1rem;
+        }
+
+        .service-card-3d .icon-title {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .service-card-3d .service-title {
+            font-size: 0.8rem;
+        }
+
+        .service-card-3d.is-active {
+            transform: translateX(0) translateZ(60px) scale(1.07) rotateY(0);
+        }
+
+        .service-card-3d.is-offset-1 {
+            transform: translateX(160px) translateZ(-40px) scale(0.8) rotateY(-28deg);
+        }
+
+        .service-card-3d.is-offset--1 {
+            transform: translateX(-160px) translateZ(-40px) scale(0.8) rotateY(28deg);
+        }
+
+        .service-card-3d.is-offset-2,
+        .service-card-3d.is-offset--2 {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .services-carousel-3d-arrow {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+        }
+
+        .services-carousel-3d-scrollbar {
+            width: min(500px, 90%);
+            height: 6px;
+            /*margin-top: 1.5rem;*/
+        }
+
+        .services-carousel-3d-dots {
+            width: min(600px, 90%);
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .services-carousel-3d-dot {
+            width: 9px;
+            height: 9px;
+        }
+    }
+
+    /* ==========================================================
+        LAPTOP  (1025–1440px)  →  container 1024px
+   ========================================================== */
+    @media (min-width: 1024px) {
+        .container {
+            max-width: 100%;
+            padding: 0 24px;
+        }
+
+        .services-carousel-3d-stage {
+            max-width: 90%;
+            height: 660px;
+            padding: 1.5rem;
+        }
+
+        .service-card-3d {
+            width: min(600px, 90%);
+            min-height: 640px;
+            padding: 20px;
+            gap: 12px;
+            border-radius: 1.2rem;
+        }
+
+        .service-card-3d .icon-title {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .service-card-3d .service-title {
+            font-size: 0.95rem;
+        }
+
+        .service-card-3d.is-active {
+            transform: translateX(0) translateZ(60px) scale(1.06) rotateY(0);
+        }
+
+        .service-card-3d.is-offset-1 {
+            transform: translateX(200px) translateZ(-40px) scale(0.8) rotateY(-28deg);
+        }
+
+        .service-card-3d.is-offset--1 {
+            transform: translateX(-200px) translateZ(-40px) scale(0.8) rotateY(28deg);
+        }
+
+        .service-card-3d.is-offset-2,
+        .service-card-3d.is-offset--2 {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .services-carousel-3d-arrow {
+            width: 44px;
+            height: 44px;
+            font-size: 1.1rem;
+        }
+
+        .services-carousel-3d-scrollbar {
+            width: min(580px, 90%);
+            height: 8px;
+            margin-top: 2rem;
+        }
+
+        .services-carousel-3d-dots {
+            width: min(600px, 90%);
+            gap: 10px;
+            margin-top: 1rem;
+        }
+    }
+
+    /* ==========================================
+            7. CONTATO (Focado na API)
+    ============================================= */
+    .contact {
+        padding: 0;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-font-smoothing: antialiased;
+        background-image: var(--gradient-bg);
+        background: var(--page-bg-gradient);
+        backdrop-filter: blur(20px) saturate(1.3);
+        background-color: var(--primary-color);
+        color: var(--primary-text);
+        overflow: hidden;
+        z-index: 890;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+    }
+
+
+    .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: var(--primary-text);
+        font-family: var(--font-mono);
+        font-size: 1.1rem;
+    }
+
+    /* ==========================================
+            8. FOOTER
+        ========================================== */
+    .footer {
+        padding: 0;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-font-smoothing: antialiased;
+        background-image: var(--gradient-bg);
+        background: var(--page-bg-gradient);
+        backdrop-filter: blur(20px) saturate(1.3);
+        background-color: var(--primary-color);
+        color: var(--primary-text);
+        overflow: hidden;
+        z-index: 999;
+    }
+
+    .footer-container {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 0.5rem;
+    }
+
+    .p-footer {
+        font-family: var(--font-primary);
+        color: var(--primary-text);
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .footer-container .span-footer {
+        color: var(--primary-text);
+        font-family: var(--font-secondary);
+        font-weight: 400;
+        letter-spacing: 10%;
+        font-size: 1rem;
+    }
+
+    .footer-container .fa-solid fa-heart fa-canvas-roomy {
+        line-height: 0rem;
+    }
+
+    /* ==========================================
+            Animations
+    ======================================== */
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-up {
+        animation: fade-up 0.7s ease forwards;
+    }
+
+    .delay-1 {
+        animation-delay: 0.1s;
+    }
+
+    .delay-2 {
+        animation-delay: 0.2s;
+    }
+
+    .delay-3 {
+        animation-delay: 0.3s;
+    }
+
+    .delay-4 {
+        animation-delay: 0.4s;
+    }
+
+    .delay-5 {
+        animation-delay: 0.5s;
+    }
+
+
+    @keyframes scrollBanner {
+        0% {
+            transform: translateX(100%);
+        }
+
+        100% {
+            transform: translateX(0%);
+        }
+    }
+
+    @keyframes gradientMove {
+        0% {
+            background-position: 0% 0%, 0% 0%;
+        }
+
+        100% {
+            background-position: 0% 0%, 300% 0%;
+        }
+    }
+
+    @keyframes tag-hero-scroll {
+        0% {
+            transform: translateY(0%);
+        }
+
+        100% {
+            transform: translateY(-50%);
+        }
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(0.95);
+            opacity: 0.5;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(0.95);
+            opacity: 0.5;
+        }
+    }
+
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes move-left {
+        0% {
+            transform: translateX(0%);
+        }
+
+        100% {
+            transform: translateX(-100%);
+        }
+
+    }
+
+    /*==========================================
+            RESPONSIVIDADE DO MENU (mobile)
+    ========================================== */
+    @media (max-width: 320px) {
+        .nav-bar .container-mb {
+            display: inline-flex;
+            width: var(--container-mb);
+            position: fixed;
+            top: 0;
+        }
+
+        .nav-container {
+            height: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-menu {
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 2px 8px;
+            margin: 8px;
+            z-index: 1050;
+        }
+
+        .nav-menu.active,
+        .nav-menu.open {
+            transform: translateX(0);
+        }
+
+        .nav-toggles {
+            margin-left: 0;
+        }
+
+        .logo {
+            padding: 0 4px;
+            font-size: 1.25rem;
+        }
+
+        .header-container {
+            margin: 1rem;
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            padding: 0 4px;
+            font-size: 1rem;
+        }
+
+        .section-title .h3 {
+            padding: 0 4px;
+            font-size: 0.875rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.875rem;
+            padding: 0 4px;
+            line-height: 1.25rem;
+            text-align: justify;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: min-content;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-text);
+            font-family: var(--font-mono);
+            font-size: 0.5rem;
+        }
+
+        .contact-item .contact-cap {
+            text-align: justify;
+            font-size: 0.5rem;
+        }
+
+        .contact-info,
+        .contact-details {
+            padding: 4px 8px;
+            gap: 8px;
+        }
+
+        .footer-container,
+        .p-footer {
+            gap: 8px;
+            align-items: center;
+            margin: 0.2rem;
+            font-family: var(--font-primary);
+            color: var(--primary-text);
+            font-size: 0.5rem;
+        }
+
+        .footer-container .span-footer {
+            color: var(--primary-text);
+            font-family: var(--font-secondary);
+            letter-spacing: 10%;
+            font-size: 0.5rem;
+        }
+
+    }
+
+    @media (min-width: 321px) and (max-width: 767px) {
+        .nav-bar .container-mb {
+            display: inline-flex;
+            width: calc(var(--container-mb - 32px));
+            position: fixed;
+            padding: 0 8px;
+            top: 0;
+        }
+
+        .nav-container {
+            height: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-menu {
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 2px 8px;
+            margin: 0 8px;
+            z-index: 1050;
+        }
+
+        .nav-menu.active,
+        .nav-menu.open {
+            transform: translateX(0);
+        }
+
+        .nav-toggles {
+            margin-left: 16px;
+        }
+
+        .logo {
+            padding: 0 8px;
+            font-size: 1.25rem;
+        }
+
+        .header-container {
+            margin: 1rem;
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            padding: 0 8px;
+            font-size: 1.25rem;
+        }
+
+        .section-title .h3 {
+            padding: 0 8px;
+            font-size: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.875rem;
+            padding: 0 8px;
+            line-height: 1.25rem;
+            text-align: justify;
+        }
+
+        .footer #container {
+            display: grid;
+            margin: 0.2rem;
+            grid-template-columns: min-content;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-text);
+            font-family: var(--font-mono);
+            font-size: 0.5rem;
+        }
+
+        .contact-item .contact-cap {
+            text-align: justify;
+            font-size: 0.5rem;
+
+        }
+
+        .contact-info,
+        .contact-details {
+            gap: 12px;
+            padding: 4px 8px;
+        }
+
+        .footer-container,
+        .p-footer {
+            gap: 8px;
+            align-items: center;
+            margin: 0.2rem;
+            font-family: var(--font-primary);
+            color: var(--primary-text);
+            font-size: 0.5rem;
+        }
+
+        .footer-container .span-footer {
+            color: var(--primary-text);
+            font-family: var(--font-secondary);
+            letter-spacing: 10%;
+            font-size: 0.5rem;
+        }
+
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+        .nav-bar .container {
+            display: inline-flex;
+            width: calc(var(--container-mb) - 32px);
+            position: fixed;
+            padding: 16px;
+            top: 0;
+        }
+
+        .nav-container {
+            height: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-menu {
+           flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 4px 16px;
+            margin: 0 16px;
+            z-index: 1050;
+        }
+
+        .nav-menu.active,
+        .nav-menu.open {
+            transform: translateX(0);
+        }
+
+        .nav-toggles {
+            margin-left: 16px;
+        }
+
+        .logo {
+            padding: 0 16px;
+            font-size: 1.75rem;
+        }
+
+        .header-container {
+            margin: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .section-title {
+            padding: 0 16px;
+            font-size: 1.5rem;
+        }
+
+        .section-title .h3 {
+            padding: 0 16px;
+            font-size: 1.25rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            padding: 0 16px;
+            line-height: 1.5rem;
+            text-align: justify;
+        }
+
+        .footer #container {
+            display: grid;
+            margin: 0.2rem;
+            grid-template-columns: repeat(auto-fit, minmax(8px, 1fr));
+            gap: 10px;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            color: var(--primary-text);
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+        }
+
+        .contact-item .contact-cap {
+            text-align: justify;
+        }
+
+        .contact-info,
+        .contact-details {
+            gap: 8px;
+            padding: 4px 8px;
+        }
+
+        .footer-container,
+        .p-footer {
+            gap: 10px;
+            align-items: center;
+            margin: 0.2rem;
+            font-family: var(--font-primary);
+            color: var(--primary-text);
+            font-size: 0.875rem;
+        }
+
+        .footer-container .span-footer {
+            color: var(--primary-text);
+            font-family: var(--font-secondary);
+            letter-spacing: 10%;
+            font-size: 0.875rem;
+        }
+
+    }
+
+    @media (min-width: 1024px) {
+        .nav-bar .container {
+            display: inline-flex;
+            width: calc(var(--container-lp) - 32px);
+            position: fixed;
+            padding: 0 24px;
+            top: 0;
+        }
+
+        .nav-container {
+            height: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-menu {
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 24px;
+            margin: 16px;
+            z-index: 1050;
+        }
+
+        .nav-menu.active,
+        .nav-menu.open {
+            transform: translateX(0);
+        }
+
+        .nav-toggles {
+            margin-left: 32px;
+        }
+
+        .logo {
+            padding: 0 32px;
+            font-weight: 800;
+            font-size: 2.5rem;
+            line-height: 1.8rem;
+        }
+
+        .header-container {
+            margin: 2rem;
+            margin-top: 3.5rem;
+        }
+
+        .section-title {
+            padding: 0 24px;
+            font-size: 2.25rem;
+        }
+
+        .section-title .h3 {
+            padding: 0 24px;
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            padding: 0 24px;
+            line-height: 2rem;
+            text-align: justify;
+        }
+
+        .footer #container {
+            display: grid;
+            padding: 8px;
+            grid-template-columns: repeat(auto-fit, minmax(32px, 1fr));
+            gap: 10px;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            color: var(--primary-text);
+            font-family: var(--font-mono);
+            font-size: 1rem;
+        }
+
+        .contact-item .contact-cap {
+            text-align: justify;
+        }
+
+        .contact-info,
+        .contact-details {
+            gap: 8px;
+            padding: 4px 8px;
+        }
+
+        .footer-container,
+        .p-footer {
+            gap: 8px;
+            align-items: center;
+            margin: 0.2rem;
+            font-family: var(--font-primary);
+            color: var(--primary-text);
+            font-size: 0.875rem;
+        }
+
+        .footer-container .span-footer {
+            color: var(--primary-text);
+            font-family: var(--font-secondary);
+            letter-spacing: 10%;
+            font-size: 0.875rem;
+        }
+
+    }
+
+</style>
+
+<!-- Evita "flash" do tema errado ao carregar -->
+<script>
+    (function () {
+        try {
+            var theme = localStorage.getItem('site-theme');
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            var lang = localStorage.getItem('site-lang');
+            if (lang === 'en') document.documentElement.setAttribute('lang', 'en');
+        } catch (e) { /* localStorage indisponível */ }
+    })();
+</script>
+
+<body>
+    <!-- Overlay de transição entre páginas/seções -->
+    <div class="page-transition-overlay" id="page-transition-overlay" aria-hidden="true"></div>
+
+    <!-- Cabecalho -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span>&lt;anaramil/&gt;</span>
+            </div>
+            <!--button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button-->
+            <div class="nav-menu" id="nav-menu">
+                <!-- Toggles: tema claro/escuro e idioma -->
+                <div class="nav-toggles">
+                    <button type="button" class="toggle-btn" id="theme-toggle" aria-label="Alternar tema claro/escuro"
+                        title="Alternar tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button type="button" class="toggle-btn toggle-btn-lang" id="lang-toggle"
+                        aria-label="Alternar idioma" title="Switch language">
+                        <span id="lang-toggle-label">EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Monografias e Theses-->
+    <section id="serviços" class="services">
+        <div class="container">
+            <div class="header-container">
+                <h2 class="section-title" data-i18n-pt="Pesquisa e estudo sobre a usabilidade de aplicativos móveis"
+                    data-i18n-en="Research and Study on the Usability of Mobile Applications"></h2>
+                <h3 class="section-title" data-i18n-pt="Ano: 2013 | Instituição: Anhanguera"
+                    data-i18n-en="Year: 2013 | Institution: Anhanguera">Ano: 2013 | Instituição: Anhanguera</h3>
+                <p class="section-subtitle"
+                    data-i18n-pt="Análise dos serviços da Anhanguera em dispositivos móveis. Estudo focado na experiência do usuário (UX) e na acessibilidade em aplicativos móveis, propondo melhorias na interface."
+                    data-i18n-en="Analysis of Anhanguera services on mobile devices. Study focused on user experience (UX) and accessibility in mobile applications, proposing improvements to the interface.">
+                </p>
+            </div>
+
+            <!-- Carousel 3D renderizado via React (ver js/services-carousel.tsx) -->
+            <div id="services-carousel-root" class="services-carousel-mount" aria-label="Carrossel de serviços"></div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer ">
+        <!-- Contato -->
+        <section id="contato" class="contact">
+            <div class="container contact-container">
+                <div class="contact-info ">
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>anapaulaframil@outlook.com
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i> +55(66) 99652-0290
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-i18n-pt="MT/Brasil" data-i18n-en="MT/Brazil"></span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class=" container footer-container">
+            <p class="p-footer" data-i18n-pt="© 2026. Todos os direitos reservados."
+                data-i18n-en="© 2026. All rights reserved."></p>
+            <span class="span-footer"><i class="fa-solid fa-heart fa-canvas-roomy"
+                    style="color:rgba(178, 35, 221, 0.953);"></i></span>
+            <span class="span-footer" data-i18n-pt="AnaRamil." data-i18n-en="AnaRamil."></span>
+        </div>
+    </footer>
+
+    <script> window.__FONTS_LOADED__ = true; </script>
+
+    <!-- React (para o carrossel 3D de serviços) -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+    <script>
+        // Lógica JavaScript (Preparado para TypeScript / API) 
+
+        // ---------------------------------------------------------
+        // UI & Interacões Básicas
+        // ---------------------------------------------------------
+
+        /* ---------- Header: muda no scroll ---------- */
+        const hero = document.getElementById("hero");
+        const isInnerPage = hero && hero.classList.contains("scrolled");
+        function onScroll() {
+            if (isInnerPage) return; // páginas internas já ficam fixas
+            if (window.scrollY > 50) hero.classList.add("scrolled");
+            else hero.classList.remove("scrolled");
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* ---------- Menu mobile ---------- */
+        const toggle = document.getElementById("navToggle");
+        const menu = document.getElementById("navMenu");
+        if (toggle && menu) {
+            toggle.addEventListener("click", () => menu.classList.toggle("open"));
+            menu.querySelectorAll("a").forEach((a) =>
+                a.addEventListener("click", () => menu.classList.remove("open"))
+            );
+        }
+
+        /* ---------- Reveal on scroll ---------- */
+        const revealEls = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((e) => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add("visible");
+                            io.unobserve(e.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+            revealEls.forEach((el) => io.observe(el));
+        } else {
+            revealEls.forEach((el) => el.classList.add("visible"));
+        }
+
+
+
+        // Efeito Navbar no Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menu Mobile Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+
+    <script>
+        // Toggle de tema claro/escuro com transição suave e persistência em localStorage
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('theme-toggle');
+            var overlay = document.getElementById('page-transition-overlay');
+
+            function applyIcon() {
+                if (!btn) return;
+                var isDark = root.getAttribute('data-theme') === 'dark';
+                btn.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            }
+
+            function setTheme(theme) {
+                if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+                else root.removeAttribute('data-theme');
+                try { localStorage.setItem('site-theme', theme); } catch (e) { }
+                applyIcon();
+            }
+
+            applyIcon();
+
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                    var next = current === 'dark' ? 'light' : 'dark';
+
+                    if (overlay) {
+                        overlay.classList.add('active');
+                        setTimeout(function () {
+                            setTheme(next);
+                            setTimeout(function () { overlay.classList.remove('active'); }, 250);
+                        }, 220);
+                    } else {
+                        setTheme(next);
+                    }
+                });
+            }
+        })();
+
+    </script>
+    <script>
+        // Toggle de idioma PT-BR / EN com transição de página e persistência em localStorage
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('lang-toggle');
+            var label = document.getElementById('lang-toggle-label');
+            var overlay = document.getElementById('page-transition-overlay');
+
+            function applyLang(lang) {
+                root.setAttribute('lang', lang === 'en' ? 'en' : 'pt-BR');
+                if (label) label.textContent = lang === 'en' ? 'PT' : 'EN';
+
+                var nodes = document.querySelectorAll('[data-i18n-pt]');
+                nodes.forEach(function (el) {
+                    var text = lang === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-pt');
+                    if (text !== null) el.textContent = text;
+                });
+
+                var placeholders = document.querySelectorAll('[data-i18n-pt-placeholder]');
+                placeholders.forEach(function (el) {
+                    var text = lang === 'en'
+                        ? el.getAttribute('data-i18n-en-placeholder')
+                        : el.getAttribute('data-i18n-pt-placeholder');
+                    if (text !== null) el.setAttribute('placeholder', text);
+                });
+
+                try { localStorage.setItem('site-lang', lang); } catch (e) { }
+            }
+
+            var savedLang = 'pt';
+            try { savedLang = localStorage.getItem('site-lang') || 'pt'; } catch (e) { }
+            applyLang(savedLang);
+
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    var current = (root.getAttribute('lang') || 'pt-BR').indexOf('en') === 0 ? 'en' : 'pt';
+                    var next = current === 'en' ? 'pt' : 'en';
+
+                    if (overlay) {
+                        overlay.classList.add('active');
+                        setTimeout(function () {
+                            applyLang(next);
+                            setTimeout(function () { overlay.classList.remove('active'); }, 250);
+                        }, 220);
+                    } else {
+                        applyLang(next);
+                    }
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        // Efeito de transição ao navegar entre seções/âncoras da página
+        (function () {
+            var overlay = document.getElementById('page-transition-overlay');
+            var links = document.querySelectorAll('a[href^="#"]');
+
+            links.forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    var targetId = link.getAttribute('href');
+                    if (!targetId || targetId === '#' || targetId.length < 2) return;
+                    var target = document.querySelector(targetId);
+                    if (!target) return;
+
+                    e.preventDefault();
+                    document.body.classList.add('is-transitioning');
+                    if (overlay) overlay.classList.add('active');
+
+                    setTimeout(function () {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 180);
+
+                    setTimeout(function () {
+                        document.body.classList.remove('is-transitioning');
+                        if (overlay) overlay.classList.remove('active');
+                    }, 650);
+                });
+            });
+
+            // Transição de entrada ao carregar a página
+            window.addEventListener('load', function () {
+                if (!overlay) return;
+                overlay.classList.add('active');
+                setTimeout(function () { overlay.classList.remove('active'); }, 500);
+            });
+        })();
+
+    </script>
+
+    <script>
+        // Carrossel 3D de Serviços — React puro (sem JSX/TS, sem compilação no navegador)
+        // Seção #services-grid: cards, 1 central em destaque, rotação lateral 3D
+        // e barra de rolagem no rodapé para transição entre os grids.
+        (function () {
+            var h = React.createElement;
+
+            var SERVICES_PT = [
+                { img: "./assets/icon/1.jpg", title: "Capa" },
+                { img: "./assets/icon/2.jpg", title: "Pagina 1" },
+                { img: "./assets/icon/3.jpg", title: "Pagina 2" },
+                { img: "./assets/icon/4.jpg", title: "Pagina 3" },
+                { img: "./assets/icon/5.jpg", title: "Pagina 4" },
+                { img: "./assets/icon/6.jpg", title: "Pagina 5" },
+                { img: "./assets/icon/7.jpg", title: "Pagina 6" },
+                { img: "./assets/icon/8.jpg", title: "Pagina 7" },
+                { img: "./assets/icon/9.jpg", title: "Pagina 8" },
+                { img: "./assets/icon/10.jpg", title: "Pagina 9" },
+                { img: "./assets/icon/11.jpg", title: "Pagina 10" },
+                { img: "./assets/icon/12.jpg", title: "Pagina 11" },
+                { img: "./assets/icon/13.jpg", title: "Pagina 12" },
+                { img: "./assets/icon/14.jpg", title: "Pagina 13" },
+                { img: "./assets/icon/15.jpg", title: "Pagina 14" },
+                { img: "./assets/icon/16.jpg", title: "Pagina 15" },
+                { img: "./assets/icon/17.jpg", title: "Pagina 16" },
+                { img: "./assets/icon/18.jpg", title: "Pagina 17" },
+                { img: "./assets/icon/19.jpg", title: "Pagina 18" },
+                { img: "./assets/icon/20.jpg", title: "Pagina 19" },
+                { img: "./assets/icon/21.jpg", title: "Pagina 20" },
+                { img: "./assets/icon/22.jpg", title: "Pagina 21" },
+                { img: "./assets/icon/23.jpg", title: "Pagina 22" },
+                { img: "./assets/icon/24.jpg", title: "Pagina 23" },
+                { img: "./assets/icon/25.jpg", title: "Pagina 24" },
+                { img: "./assets/icon/26.jpg", title: "Pagina 25" },
+                { img: "./assets/icon/27.jpg", title: "Pagina 26" },
+                { img: "./assets/icon/28.jpg", title: "Pagina 27" },
+                { img: "./assets/icon/29.jpg", title: "Pagina 28" },
+                { img: "./assets/icon/30.jpg", title: "Pagina 29" },
+                { img: "./assets/icon/31.jpg", title: "Pagina 30" },
+                { img: "./assets/icon/32.jpg", title: "Pagina 31" },
+                { img: "./assets/icon/33.jpg", title: "Pagina 32" },
+                { img: "./assets/icon/34.jpg", title: "Pagina 33" },
+                { img: "./assets/icon/35.jpg", title: "Pagina 34" },
+                { img: "./assets/icon/36.jpg", title: "Pagina 35" },
+                { img: "./assets/icon/37.jpg", title: "Pagina 36" },
+                { img: "./assets/icon/38.jpg", title: "Pagina 37" },
+                { img: "./assets/icon/39.jpg", title: "Pagina 38" },
+                { img: "./assets/icon/40.jpg", title: "Pagina 39" },
+                { img: "./assets/icon/41.jpg", title: "Pagina 40" },
+                { img: "./assets/icon/42.jpg", title: "Pagina 41" },
+                { img: "./assets/icon/43.jpg", title: "Pagina 42" },
+                { img: "./assets/icon/44.jpg", title: "Pagina 43" },
+                { img: "./assets/icon/45.jpg", title: "Pagina 44" },
+                { img: "./assets/icon/46.jpg", title: "Pagina 45" },
+                { img: "./assets/icon/47.jpg", title: "Pagina 46" },
+                { img: "./assets/icon/48.jpg", title: "Pagina 47" },
+                { img: "./assets/icon/49.jpg", title: "Pagina 48" },
+                { img: "./assets/icon/50.jpg", title: "Pagina 49" },
+                { img: "./assets/icon/51.jpg", title: "Pagina 50" },
+                { img: "./assets/icon/52.jpg", title: "Pagina 51" },
+            ];
+
+            var SERVICES_EN = [
+                { img: "./assets/icon/1.jpg", title: "Cover" },
+                { img: "./assets/icon/2.jpg", title: "Page 1" },
+                { img: "./assets/icon/3.jpg", title: "Page 2" },
+                { img: "./assets/icon/4.jpg", title: "Page 3" },
+                { img: "./assets/icon/5.jpg", title: "Page 4" },
+                { img: "./assets/icon/6.jpg", title: "Page 5" },
+                { img: "./assets/icon/7.jpg", title: "Page 6" },
+                { img: "./assets/icon/8.jpg", title: "Page 7" },
+                { img: "./assets/icon/9.jpg", title: "Page 8" },
+                { img: "./assets/icon/10.jpg", title: "Page 9" },
+                { img: "./assets/icon/11.jpg", title: "Page 10" },
+                { img: "./assets/icon/12.jpg", title: "Page 11" },
+                { img: "./assets/icon/13.jpg", title: "Page 12" },
+                { img: "./assets/icon/14.jpg", title: "Page 13" },
+                { img: "./assets/icon/15.jpg", title: "Page 14" },
+                { img: "./assets/icon/16.jpg", title: "Page 15" },
+                { img: "./assets/icon/17.jpg", title: "Page 16" },
+                { img: "./assets/icon/18.jpg", title: "Page 17" },
+                { img: "./assets/icon/19.jpg", title: "Page 18" },
+                { img: "./assets/icon/20.jpg", title: "Page 19" },
+                { img: "./assets/icon/21.jpg", title: "Page 20" },
+                { img: "./assets/icon/22.jpg", title: "Page 21" },
+                { img: "./assets/icon/23.jpg", title: "Page 22" },
+                { img: "./assets/icon/24.jpg", title: "Page 23" },
+                { img: "./assets/icon/25.jpg", title: "Page 24" },
+                { img: "./assets/icon/26.jpg", title: "Page 25" },
+                { img: "./assets/icon/27.jpg", title: "Page 26" },
+                { img: "./assets/icon/28.jpg", title: "Page 27" },
+                { img: "./assets/icon/29.jpg", title: "Page 28" },
+                { img: "./assets/icon/30.jpg", title: "Page 29" },
+                { img: "./assets/icon/31.jpg", title: "Page 30" },
+                { img: "./assets/icon/32.jpg", title: "Page 31" },
+                { img: "./assets/icon/33.jpg", title: "Page 32" },
+                { img: "./assets/icon/34.jpg", title: "Page 33" },
+                { img: "./assets/icon/35.jpg", title: "Page 34" },
+                { img: "./assets/icon/36.jpg", title: "Page 35" },
+                { img: "./assets/icon/37.jpg", title: "Page 36" },
+                { img: "./assets/icon/38.jpg", title: "Page 37" },
+                { img: "./assets/icon/39.jpg", title: "Page 38" },
+                { img: "./assets/icon/40.jpg", title: "Page 39" },
+                { img: "./assets/icon/41.jpg", title: "Page 40" },
+                { img: "./assets/icon/42.jpg", title: "Page 41" },
+                { img: "./assets/icon/43.jpg", title: "Page 42" },
+                { img: "./assets/icon/44.jpg", title: "Page 43" },
+                { img: "./assets/icon/45.jpg", title: "Page 44" },
+                { img: "./assets/icon/46.jpg", title: "Page 45" },
+                { img: "./assets/icon/47.jpg", title: "Page 46" },
+                { img: "./assets/icon/48.jpg", title: "Page 47" },
+                { img: "./assets/icon/49.jpg", title: "Page 48" },
+                { img: "./assets/icon/50.jpg", title: "Page 49" },
+                { img: "./assets/icon/51.jpg", title: "Page 50" },
+                { img: "./assets/icon/52.jpg", title: "Page 51" },
+            ];
+
+            function getOffsetClass(offset) {
+                if (offset === 0) return "is-active";
+                if (offset === 1 || offset === -1 || offset === 2 || offset === -2) {
+                    return "is-offset-" + offset;
+                }
+                return "is-hidden";
+            }
+
+            function normalizeOffset(rawOffset, total) {
+                var offset = rawOffset;
+                while (offset > total / 2) offset -= total;
+                while (offset < -total / 2) offset += total;
+                return offset;
+            }
+
+            function ServicesCarousel3D() {
+                var total = SERVICES_PT.length;
+                var state = React.useState(0);
+                var activeIndex = state[0];
+                var setActiveIndex = state[1];
+
+                var langState = React.useState("pt");
+                var lang = langState[0];
+                var setLang = langState[1];
+
+                React.useEffect(function () {
+                    function detectLang() {
+                        var htmlLang = document.documentElement.getAttribute("lang") || "pt-BR";
+                        setLang(htmlLang.toLowerCase().indexOf("en") === 0 ? "en" : "pt");
+                    }
+                    detectLang();
+                    var observer = new MutationObserver(detectLang);
+                    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+                    return function () { observer.disconnect(); };
+                }, []);
+
+                var items = lang === "en" ? SERVICES_EN : SERVICES_PT;
+
+                function goTo(index) {
+                    var normalized = ((index % total) + total) % total;
+                    setActiveIndex(normalized);
+                }
+
+                function next() { goTo(activeIndex + 1); }
+                function prev() { goTo(activeIndex - 1); }
+
+                React.useEffect(function () {
+                    var timer = setInterval(function () {
+                        setActiveIndex(function (prevIndex) { return (prevIndex + 1) % total; });
+                    }, 6000);
+                    return function () { clearInterval(timer); };
+                }, [total]);
+
+                function handleScrollbarClick(e) {
+                    var rect = e.currentTarget.getBoundingClientRect();
+                    var ratio = (e.clientX - rect.left) / rect.width;
+                    var targetIndex = Math.round(ratio * (total - 1));
+                    goTo(targetIndex);
+                }
+
+                var safeTotal  = Math.max(total, 2);
+                var thumbWidth = 100 / safeTotal * 4;         // ~4 "itens" de largura
+                thumbWidth     = Math.max(6, Math.min(20, thumbWidth));
+                var thumbLeft  = (activeIndex / (safeTotal - 1)) * (100 - thumbWidth);
+
+                var cards = items.map(function (item, index) {
+                    var rawOffset = index - activeIndex;
+                    var offset = normalizeOffset(rawOffset, total);
+                    var offsetClass = getOffsetClass(offset);
+                    return h(
+                        "article",
+                        {
+                            key: item.title,
+                            className: "service-card-3d " + offsetClass,
+                            onClick: function () { goTo(index); }
+                        },
+                        h("div", { className: "icon-title" },
+                            h("p", { className: "service-title" }, item.title),
+                            h("div", { className: "service-icon" }, h("img", { src: item.img }))
+
+                        )
+                        //h("p", { className: "p-light" }, item.desc)
+                    );
+                });
+
+                var dots = items.map(function (_, index) {
+                    return h("button", {
+                        key: index,
+                        type: "button",
+                        className: "services-carousel-3d-dot" + (index === activeIndex ? " is-active" : ""),
+                        "aria-label": "Slide " + (index + 1),
+                        onClick: function () { goTo(index); }
+                    });
+                });
+
+                return h("div", { className: "services-carousel-3d", "aria-live": "polite" },
+                    h("div", { className: "services-carousel-3d-stage" },
+                        h("button", {
+                            type: "button",
+                            className: "services-carousel-3d-arrow prev",
+                            "aria-label": lang === "en" ? "Previous service" : "Serviço anterior",
+                            onClick: prev
+                        }, h("i", { className: "fas fa-chevron-left" })),
+                        cards,
+                        h("button", {
+                            type: "button",
+                            className: "services-carousel-3d-arrow next",
+                            "aria-label": lang === "en" ? "Next service" : "Próximo serviço",
+                            onClick: next
+                        }, h("i", { className: "fas fa-chevron-right" }))
+                    ),
+                    h("div", {
+                        className: "services-carousel-3d-scrollbar",
+                        onClick: handleScrollbarClick,
+                        role: "slider",
+                        "aria-valuemin": 0,
+                        "aria-valuemax": total - 1,
+                        "aria-valuenow": activeIndex,
+                        "aria-label": lang === "en" ? "Services scrollbar" : "Barra de rolagem dos serviços"
+                    },
+                        h("div", {
+                            className: "services-carousel-3d-scrollbar-thumb",
+                            style: { left: thumbLeft + "%" }
+                        })
+                    ),
+                    h("div", { className: "services-carousel-3d-dots" }, dots)
+                );
+            }
+
+            var mountNode = document.getElementById("services-carousel-root");
+            if (mountNode && window.ReactDOM && window.ReactDOM.createRoot) {
+                var root = ReactDOM.createRoot(mountNode);
+                root.render(h(ServicesCarousel3D));
+            }
+        })();
+
+
+    </script>
+</body>
+
+</html>
