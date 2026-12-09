@@ -1,96 +1,72 @@
-# Portfólio | Ana Paula Fernandes Ramil
 
-Portfólio profissional de **Ana Paula Fernandes Ramil**, Engenheira de Software Full-Stack com foco em interfaces modernas, APIs robustas, automação e soluções digitais acessíveis.
+<div align="center">
+  <img height="300" src="https://github.com/AnaRamil/ARdobug/blob/main/Captura%20de%20tela%202026-04-23%20211444.png"  />
+</div>
 
-O site apresenta informações profissionais, formações, pesquisas, projetos, tecnologias, experiência e canais de contato.
+<h1>Hi! I'm AnaRamil</h1>
 
-## Funcionalidades
+<h2>📚 Technical Skills </h2>
+  <p> ✨ IT professional with a degree in Information Systems and a specialization degree in Information Security from Anhanguera Educational College.</p>
+  <p>Technology professional with over 10 years of solid experience in infrastructure, networking, systems administration, and strategic IT support, ensuring the stability, security, and scalability of corporate operations and incident management.</p>
+  <p>Currently, I am specializing in Full Stack development through Rocketseat and working on projects involving AI automation, LLMs, no-code/low-code platforms, and automation tools. I'm proficient in Agile methodologies and Design Thinking, as well as various programming languages ​​and frameworks, including JavaScript, Python, Java, TypeScript, Tailwind, React, Node.js, Flutter, Spring Boot, APIs, SQL, and AI engineering.</p>
 
-- Design responsivo para desktop e dispositivos móveis
-- Alternância entre tema claro e tema escuro
-- Conteúdo disponível em português e inglês
-- Navegação por seções
-- Apresentação de formações e certificações
-- Área de projetos e habilidades
-- Histórico de experiência profissional
-- Links para GitHub, LinkedIn, Figma, e-mail e WhatsApp
-- Estrutura preparada para publicação no GitHub Pages
+ <h2> Services Offered: </h2> 
+   <p> | Full Stack Development | APIs | Automation | AI | IT Service Management | Databases & SQL | Data Analysis |</p>
 
-## Tecnologias
+<h2> 🎲 Programming Languages </h2>
+  
+  <p>| HTML5 | CSS | PYTHON | JAVA | JAVASCRIPT | FLUTTER | SOLIDITY |</p>
 
-- HTML5
-- CSS3
-- JavaScript
-- Font Awesome
-- Google Fonts
+  <div>
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="20" alt="css logo"  />
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="20" alt="html5 logo"  />
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="20" alt="javascript logo"  />
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="20" alt="java logo"  />
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="20" alt="python logo"  />
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" height="20" alt="flutter logo"  />
+    <img width="12" />
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/solidity/solidity-plain.svg" height="20" alt="solidity logo"  />
+  </div>
 
-## Estrutura do projeto
+---
 
-```text
-resume/
-├── app.html       # Versão principal do portfólio
-├── assets/        # Imagens e ícones utilizados no site
-├── docs/          # Versão publicada ou alternativa do portfólio
-└── README.md
-```
+<h2>🎲 Current Projects </h2>
+  <p> Developing web and projects using HTML, CSS, JavaScript, Python, UI/UX design, and databases, applying best development practices.</p>
 
-## Como visualizar
+  <h3> ✨ Key Technical Proficiencies </h3>
+  
+    Linguagens:  HTML5 | CSS | JavaScript | Java | Python | SQL | Rust |
+    Frameworks: React.js | Vue.js | Next.js | Node.js | Vite | Express | Fastify | Redux | Node.js | SpringBoot | Solidity | Remix | WEB3 |
+    Estilização e UI: Sass | Tailwind CSS| Styled Components| Bootstrap | Material UI | 
+    APIs e Integrações: APIs & Web Services | Databases | Artificial Intelligence | Generative AI | AI Agents | Automation | LLMs |
+    Bancos de Dados:  PostgreSQL| MySQL | MariaDB | SQLite | MongoDB | Supabase |
+    CI/CD: GitHub Actions | Git |  Docker | Kubernetes | Vercel | 
+  
+  </h3>
 
-### Executar localmente
+<h2>✨ Projects under development: </h2>
 
-Não é necessário instalar dependências ou executar um servidor. Abra o arquivo `app.html` diretamente no navegador:
+    🎯 Goals: Project "GlowUp"... 
+    
 
-```text
-app.html
-```
+  <h2> Theses and Articles - Academic research and case studies </h2>
 
-Para uma melhor experiência com recursos locais, também é possível executar um servidor simples:
+  <p> Research and Study on the Usability of Mobile Applications - Year: 2013 | Institution: Anhanguera
+      Analysis of Anhanguera services on mobile devices. Study focused on user experience (UX) and accessibility in mobile applications, proposing improvements to the interface.
+  </p>
+  
+ <h2> Read Full Article : </h2>
+ 
+ <p> Research and Study on the Usability of Mobile Applications - https://github.com/AnaRamil/AnaRamil/blob/3c881b60a691c7683fbfba1b1acaa1b6eb9e8440/Usabilidade%20para%20dispositivos%20m%C3%B3veis%20-%20Ana%20Paula%20-%2003-12-2013.jpg
+</p>
 
-```bash
-python -m http.server 8000
-```
+---
 
-Depois, acesse:
 
-```text
-http://localhost:8000/app.html
-```
 
-## Publicação no GitHub Pages
-
-1. Faça o commit e o push dos arquivos para o repositório no GitHub.
-2. Acesse **Settings > Pages**.
-3. Em **Build and deployment**, selecione a branch principal e a pasta desejada.
-4. Salve as configurações e aguarde a publicação.
-
-A versão em `docs/` pode ser publicada diretamente pelo GitHub Pages selecionando a pasta `/docs`.
-
-## Projetos em destaque
-
-- Destinos Turísticos
-- TravelGram
-- Portal de Notícias
-- QuickList
-- WalletManager
-- Prompt Manager
-- Roulette Nice
-- ToDoList ENEM 2025
-- Responsive Pet Shop
-
-## Sobre
-
-Profissional com experiência em suporte técnico Nível 1 e Nível 2, análise de problemas, desenvolvimento de soluções e automação. Possui formação em Sistemas de Informação e pós-graduação em Segurança da Informação.
-
-Atualmente, participa da Formação Full Stack da Rocketseat com estudos em React e Node.js.
-
-## Contato
-
-- **LinkedIn:** [Ana Ramil](https://www.linkedin.com/in/ana-ramil/)
-- **GitHub:** [AnaRamil](https://github.com/AnaRamil)
-- **Figma:** [Ana Ramil](https://www.figma.com/@anaramil)
-- **E-mail:** [anaf_ramil@hotmail.com](mailto:anaf_ramil@hotmail.com)
-- **WhatsApp:** [Entrar em contato](https://wa.me/556696520290)
-
-## Licença
-
-Este projeto é de uso pessoal e representa o portfólio profissional de Ana Paula Fernandes Ramil.
